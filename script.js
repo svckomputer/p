@@ -1,5 +1,7 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".nav");
+const navParent = document.querySelector(".nav-parent");
+const navGroup = document.querySelector('[data-nav-group="tools"]');
 const year = document.querySelector("#year");
 const revealItems = document.querySelectorAll(".reveal");
 const sliders = document.querySelectorAll("[data-slider]");
@@ -7,6 +9,22 @@ const sliders = document.querySelectorAll("[data-slider]");
 if (menuToggle && nav) {
   menuToggle.addEventListener("click", () => {
     nav.classList.toggle("is-open");
+  });
+}
+
+if (navParent && navGroup) {
+  navParent.addEventListener("click", () => {
+    const isOpen = navGroup.classList.toggle("is-open");
+    navParent.setAttribute("aria-expanded", isOpen ? "true" : "false");
+  });
+
+  document.addEventListener("click", (event) => {
+    if (navGroup.contains(event.target) || event.target === menuToggle) {
+      return;
+    }
+
+    navGroup.classList.remove("is-open");
+    navParent.setAttribute("aria-expanded", "false");
   });
 }
 

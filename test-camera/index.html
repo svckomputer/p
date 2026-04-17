@@ -1,0 +1,137 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Test Kamera Online | Sentra Variant Computer</title>
+    <meta
+      name="description"
+      content="Halaman test kamera online tanpa IKLAN. untuk mengecek apakah webcam atau kamera perangkat Anda dapat terdeteksi dengan baik langsung dari browser."
+    />
+    <link rel="icon" type="image/jpeg" href="../file/logo.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <div
+        data-shared-header
+        data-asset-path=".."
+        data-home-path="../index.html"
+        data-test-keyboard-path="../test-keyboard/"
+        data-test-camera-path="./"
+        data-test-audio-path="../test-audio/"
+        data-test-mic-path="../test-mic/"
+        data-active-nav="test-camera"
+      ></div>
+
+      <main class="tester-shell">
+        <section class="container tester-hero">
+          <div class="tester-panel reveal">
+            <p class="eyebrow">Camera Tester</p>
+            <h1>Test kamera langsung dari browser dengan alur izin yang jelas.</h1>
+            <p class="hero-text">
+              Halaman ini mengikuti pola tester kamera seperti referensi: minta izin akses kamera, tampilkan preview langsung, beri status yang jelas, dan sediakan kontrol dasar untuk mulai ulang atau menghentikan kamera.
+            </p>
+
+            <div class="tester-summary">
+              <div class="tester-stat">
+                <strong id="camera-permission">Belum diminta</strong>
+                <span>Status izin kamera</span>
+              </div>
+              <div class="tester-stat">
+                <strong id="camera-device">Belum ada</strong>
+                <span>Perangkat aktif</span>
+              </div>
+              <div class="tester-stat">
+                <strong id="camera-resolution">-</strong>
+                <span>Resolusi aktif</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tester-stack">
+            <article class="tester-card reveal">
+              <div class="camera-toolbar">
+                <div class="camera-select-wrap">
+                  <label for="camera-select">Pilih Kamera</label>
+                  <select id="camera-select" class="camera-select">
+                    <option value="">Mendeteksi kamera...</option>
+                  </select>
+                </div>
+                <div class="camera-actions">
+                  <button class="button button-primary" type="button" id="camera-start">Izinkan Kamera</button>
+                  <button class="button button-secondary" type="button" id="camera-stop">Stop</button>
+                  <button class="button button-secondary" type="button" id="camera-refresh">Refresh Device</button>
+                </div>
+              </div>
+
+              <div class="camera-status" id="camera-status" data-state="idle">
+                Klik `Izinkan Kamera` lalu setujui permission browser untuk memulai tes kamera.
+              </div>
+
+              <div class="camera-stage">
+                <video id="camera-video" autoplay playsinline muted></video>
+                <div class="camera-overlay" id="camera-overlay">
+                  <strong>Menunggu akses kamera</strong>
+                  <span>Izin kamera diperlukan agar preview bisa tampil.</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="tester-card reveal">
+              <h2>Info Kamera</h2>
+              <p>Setelah kamera aktif, detail perangkat dan video akan tampil di panel ini agar pengguna mudah memastikan kamera yang benar sudah dipakai.</p>
+              <div class="camera-info-grid">
+                <div class="contact-block">
+                  <span>Nama Device</span>
+                  <strong id="camera-label">Belum aktif</strong>
+                </div>
+                <div class="contact-block">
+                  <span>Ukuran Video</span>
+                  <strong id="camera-size">-</strong>
+                </div>
+                <div class="contact-block">
+                  <span>Status Stream</span>
+                  <strong id="camera-stream-state">Idle</strong>
+                </div>
+              </div>
+              <ul class="tester-log" id="camera-log">
+                <li>Siap meminta izin akses kamera.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="container camera-privacy reveal">
+          <div class="tester-card">
+            <h2>Privasi & Permission</h2>
+            <p>
+              Browser akan meminta izin sebelum kamera aktif. Jika izin ditolak, halaman ini tidak akan bisa menampilkan preview sampai permission diberikan kembali dari browser.
+            </p>
+            <p class="tester-hint">
+              Tips: jika setelah klik tombol tidak muncul video, cek icon kamera di address bar browser dan pastikan akses webcam diizinkan untuk halaman ini.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <div data-shared-footer data-asset-path=".."></div>
+    </div>
+
+    <a class="floating-wa" href="https://wa.me/6285246713111" target="_blank" rel="noreferrer" aria-label="Hubungi WhatsApp">
+      WA
+    </a>
+
+    <script src="../shared/header.js"></script>
+    <script src="../shared/footer.js"></script>
+    <script src="../script.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
+
